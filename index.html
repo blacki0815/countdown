@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Für Neli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="herzen-hintergrund" aria-hidden="true">
+    <span class="herz">♥</span>
+    <span class="herz">♡</span>
+    <span class="herz">♥</span>
+    <span class="herz">♡</span>
+    <span class="herz">♥</span>
+    <span class="herz">♡</span>
+    <span class="herz">♥</span>
+    <span class="herz">♡</span>
+    <span class="herz">♥</span>
+    <span class="herz">♡</span>
+  </div>
+
+  <main class="hauptinhalt">
+
+    <h1 class="titel">Bis wir uns wiedersehen noch:</h1>
+
+    <div class="countdown" id="countdown">
+
+      <!--
+        Jede Flip-Uhr besteht aus 4 Schichten (alle absolut positioniert):
+          halb.oben     z=1  statisch, zeigt neuen Wert  (hinter klappe-oben)
+          halb.unten    z=1  statisch, zeigt alten Wert  (hinter klappe-unten)
+          klappe-oben   z=5  beginnt sichtbar, schrumpft weg   (alter Wert)
+          klappe-unten  z=5  beginnt versteckt, wächst herein  (neuer Wert)
+        Die Zahl sitzt immer mittig auf der Falzlinie;
+        overflow:hidden schneidet jede Hälfte auf 50% zu.
+      -->
+
+      <div class="einheit-karte">
+        <div class="flip-uhr" id="einheit-tage">
+          <div class="halb oben"><span>00</span></div>
+          <div class="halb unten"><span>00</span></div>
+          <div class="klappe-oben"><span>00</span></div>
+          <div class="klappe-unten"><span>00</span></div>
+        </div>
+        <span class="einheit-bezeichnung">Tage</span>
+      </div>
+
+      <div class="trenner" aria-hidden="true">:</div>
+
+      <div class="einheit-karte">
+        <div class="flip-uhr" id="einheit-stunden">
+          <div class="halb oben"><span>00</span></div>
+          <div class="halb unten"><span>00</span></div>
+          <div class="klappe-oben"><span>00</span></div>
+          <div class="klappe-unten"><span>00</span></div>
+        </div>
+        <span class="einheit-bezeichnung">Stunden</span>
+      </div>
+
+      <div class="trenner" aria-hidden="true">:</div>
+
+      <div class="einheit-karte">
+        <div class="flip-uhr" id="einheit-minuten">
+          <div class="halb oben"><span>00</span></div>
+          <div class="halb unten"><span>00</span></div>
+          <div class="klappe-oben"><span>00</span></div>
+          <div class="klappe-unten"><span>00</span></div>
+        </div>
+        <span class="einheit-bezeichnung">Minuten</span>
+      </div>
+
+      <div class="trenner" aria-hidden="true">:</div>
+
+      <div class="einheit-karte">
+        <div class="flip-uhr" id="einheit-sekunden">
+          <div class="halb oben"><span>00</span></div>
+          <div class="halb unten"><span>00</span></div>
+          <div class="klappe-oben"><span>00</span></div>
+          <div class="klappe-unten"><span>00</span></div>
+        </div>
+        <span class="einheit-bezeichnung">Sekunden</span>
+      </div>
+
+    </div>
+
+    <p style="margin-top: 20px;" class="untertitel">- dann hab ich dich endlich wieder in den Armen!</p>
+    <p style="margin-top:-20px;" class="untertitel">Und von da an gibt es nur noch uns beide.</p>
+
+    <div class="wiedersehen-nachricht" id="wiedersehen-nachricht" hidden>
+      <div class="herz-explosion" aria-hidden="true">💕</div>
+      <h2 class="wiedersehen-text">Jetzt sind wir zusammen!</h2>
+    </div>
+
+  </main>
+
+  <footer>
+    In ewiger Liebe: Dein Bubu
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

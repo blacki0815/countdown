@@ -1,0 +1,285 @@
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-mitte:    #fdf8f2;
+  --bg-rand:     #f3e3d0;
+  --karte-oben:  #fffcf8;
+  --karte-unten: #ffeee5;
+  --rosa:        #C4788A;
+  --dunkel:      #3D2030;
+  --mittel:      #8E6B78;
+  --trennlinie:  rgba(196, 120, 138, 0.5);
+  --schatten:    0 2px 8px rgba(160, 90, 115, 0.13), 0 6px 26px rgba(160, 90, 115, 0.09);
+  --f-titel:     'Playfair Display', Georgia, serif;
+  --f-zahl:      'Inter', sans-serif;
+}
+
+html {
+  min-height: 100%;
+  background: radial-gradient(ellipse at 50% 35%, var(--bg-mitte) 0%, var(--bg-rand) 100%);
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--dunkel);
+  font-family: var(--f-zahl);
+  overflow-x: hidden;
+}
+
+/* ===== Herz-Partikel (CSS only, gefärbt) ===== */
+.herzen-hintergrund {
+  position: fixed; inset: 0;
+  pointer-events: none; overflow: hidden; z-index: 0;
+}
+
+.herz {
+  position: absolute; bottom: -3rem;
+  color: var(--rosa); opacity: 0; user-select: none;
+  animation: herzAuf linear infinite;
+}
+
+.herz:nth-child(1)  { left:  5%; font-size: 1.1rem; animation-duration: 16s; animation-delay:  0s;  }
+.herz:nth-child(2)  { left: 14%; font-size: 0.85rem;animation-duration: 20s; animation-delay:  4s;  }
+.herz:nth-child(3)  { left: 25%; font-size: 1.3rem; animation-duration: 13s; animation-delay:  8s;  }
+.herz:nth-child(4)  { left: 37%; font-size: 0.95rem;animation-duration: 18s; animation-delay:  2s;  }
+.herz:nth-child(5)  { left: 52%; font-size: 1.2rem; animation-duration: 14s; animation-delay: 10s;  }
+.herz:nth-child(6)  { left: 63%; font-size: 0.8rem; animation-duration: 22s; animation-delay:  6s;  }
+.herz:nth-child(7)  { left: 73%; font-size: 1.0rem; animation-duration: 17s; animation-delay:  1s;  }
+.herz:nth-child(8)  { left: 83%; font-size: 1.2rem; animation-duration: 12s; animation-delay:  9s;  }
+.herz:nth-child(9)  { left: 91%; font-size: 0.9rem; animation-duration: 19s; animation-delay:  5s;  }
+.herz:nth-child(10) { left: 44%; font-size: 1.4rem; animation-duration: 15s; animation-delay:  3s;  }
+
+@keyframes herzAuf {
+  0%   { transform: translateY(0)        scale(0.8);  opacity: 0;    }
+  8%   {                                              opacity: 0.28; }
+  88%  {                                              opacity: 0.14; }
+  100% { transform: translateY(-108vh)   scale(1.05); opacity: 0;    }
+}
+
+/* ===== Layout ===== */
+.hauptinhalt {
+  position: relative; z-index: 1;
+  flex: 1; /* füllt den restlichen Platz zwischen Seitenanfang und Footer */
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2rem; padding: 2rem 1rem 1.5rem; text-align: center;
+}
+
+.titel {
+  font-family: var(--f-titel);
+  font-size: clamp(1.7rem, 5vw, 3rem);
+  font-weight: 700; color: var(--dunkel);
+  letter-spacing: 0.01em; line-height: 1.25;
+}
+
+.untertitel {
+  font-family: var(--f-titel); font-style: italic;
+  font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+  color: var(--mittel); margin-top: -0.5rem;
+}
+
+.countdown {
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  gap: 0.5rem 0.3rem;
+}
+
+.trenner {
+  font-size: clamp(1.8rem, 5.5vw, 3.2rem);
+  font-weight: 300; color: var(--rosa);
+  padding: 0 0.1rem; line-height: 1;
+  align-self: center;
+  /* Das Label unter den Karten verschiebt den Flex-Mittelpunkt nach unten.
+     margin-bottom gleicht die Hälfte des Label-Bereichs aus (gap + Schriftgröße). */
+  margin-bottom: 1.3rem;
+}
+
+.einheit-karte {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem;
+}
+
+/* ===== Flip-Uhr ===== */
+.flip-uhr {
+  position: relative;
+  width:  clamp(72px, 19vw, 124px);
+  height: clamp(86px, 22vw, 148px);
+  border-radius: 14px;
+  box-shadow: var(--schatten);
+  border: 1px solid rgba(196, 120, 138, 0.2);
+}
+
+/* Trennlinie auf z=20, über allen Karten-Ebenen */
+.flip-uhr::after {
+  content: ''; position: absolute;
+  left: 0; right: 0;
+  top: calc(50% - 1px); height: 2px;
+  background: var(--trennlinie);
+  z-index: 20; pointer-events: none;
+}
+
+/* ===== Hälften & Klappen – gemeinsame Basis ===== */
+.halb.oben,
+.halb.unten,
+.klappe-oben,
+.klappe-unten {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  overflow: hidden; /* begrenzt die Zahl auf die jeweilige Hälfte */
+}
+
+/* --- Statische obere Hälfte ---
+   Zeigt neuen Wert; liegt hinter klappe-oben (z=1 < z=5).
+   Wird sichtbar sobald klappe-oben wegschrumpft. */
+.halb.oben {
+  top: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--karte-oben);
+  z-index: 1;
+}
+
+/* --- Statische untere Hälfte ---
+   Zeigt alten Wert; liegt hinter klappe-unten (z=1 < z=5).
+   Wird nach der Animation auf neuen Wert gesetzt. */
+.halb.unten {
+  bottom: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--karte-unten);
+  z-index: 1;
+}
+
+/* --- Obere Klappe ---
+   Liegt auf halb.oben (z=5), zeigt alten Wert.
+   scaleY(1) = voll sichtbar  →  schrumpft bei Animation auf scaleY(0).
+   transform-origin: bottom = schrumpft von oben zur Falzlinie hin. */
+.klappe-oben {
+  top: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--karte-oben);
+  transform-origin: center bottom;
+  z-index: 5;
+}
+
+/* --- Untere Klappe ---
+   Liegt auf halb.unten (z=5), zeigt neuen Wert.
+   scaleY(0) = versteckt (Standard)  →  wächst bei Animation auf scaleY(1).
+   transform-origin: top = wächst von der Falzlinie nach unten. */
+.klappe-unten {
+  bottom: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--karte-unten);
+  transform-origin: center top;
+  transform: scaleY(0); /* Standard: versteckt */
+  z-index: 5;
+}
+
+/* ===== Zahlen =====
+   height:200% = volle Kartenhöhe im halben Container.
+   align-items:center zentriert die Zahl vertikal auf der Falzlinie.
+   overflow:hidden am Elternelement schneidet auf die jeweilige Hälfte zu. */
+.halb.oben span,
+.halb.unten span,
+.klappe-oben span,
+.klappe-unten span {
+  position: absolute;
+  left: 0; right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-zahl);
+  font-size: clamp(2.2rem, 9.5vw, 5.2rem);
+  font-weight: 600;
+  color: var(--dunkel);
+  line-height: 1;
+  user-select: none;
+}
+
+/* Obere Elemente: Span von oben → sichtbar ist die obere Ziffernhälfte */
+.halb.oben span,
+.klappe-oben span { top: 0; }
+
+/* Untere Elemente: Span von unten → sichtbar ist die untere Ziffernhälfte */
+.halb.unten span,
+.klappe-unten span { bottom: 0; }
+
+/* ===== Flip-Animationen =====
+   Phase 1 (0–250ms):   klappe-oben  schrumpft 1→0 weg
+   Phase 2 (250–500ms): klappe-unten wächst   0→1 herein
+   Kein 3D, kein perspective – nur scaleY. Zuverlässig in allen Browsern. */
+
+@keyframes klappeObenWeg {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0); }
+}
+
+@keyframes klappeUntenRein {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.flip-uhr.animieren .klappe-oben {
+  animation: klappeObenWeg  0.25s ease-in           forwards;
+}
+
+.flip-uhr.animieren .klappe-unten {
+  animation: klappeUntenRein 0.25s ease-out 0.25s   forwards;
+}
+
+/* ===== Einheits-Labels ===== */
+.einheit-bezeichnung {
+  font-size: clamp(0.62rem, 1.8vw, 0.8rem);
+  font-weight: 500; letter-spacing: 0.13em;
+  text-transform: uppercase; color: var(--rosa);
+}
+
+/* ===== Wiedersehen-Nachricht ===== */
+.wiedersehen-nachricht {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1.5rem;
+}
+.wiedersehen-nachricht[hidden] { display: none; }
+
+.herz-explosion {
+  font-size: 5rem;
+  animation: puls 0.85s ease-in-out infinite alternate;
+}
+@keyframes puls {
+  from { transform: scale(1);    filter: drop-shadow(0 0 8px  rgba(196,120,138,0.35)); }
+  to   { transform: scale(1.22); filter: drop-shadow(0 0 22px rgba(196,120,138,0.75)); }
+}
+
+.wiedersehen-text {
+  font-family: var(--f-titel);
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 700; color: var(--dunkel);
+  animation: einblenden 1.2s ease forwards;
+}
+@keyframes einblenden {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Footer ===== */
+footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.2rem 1rem 1.6rem;
+  text-align: center;
+  font-family: var(--f-titel);
+  font-style: italic;
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+  color: var(--mittel);
+  letter-spacing: 0.03em;
+}
+
+/* ===== Sehr kleine Bildschirme ===== */
+@media (max-width: 380px) {
+  .countdown { gap: 0.3rem 0.1rem; }
+  .trenner   { font-size: 1.5rem; }
+}
